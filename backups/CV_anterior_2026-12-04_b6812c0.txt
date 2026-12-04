@@ -1,0 +1,14 @@
+Backup del CV anterior a las correcciones ATS.
+Fecha: 2026-12-04 (America/Buenos_Aires).
+Repositorio: https://github.com/chapaman98/chapaman98.github.io
+Commit de origen: b6812c0c2a3780833092d73b223ed4dd3a7f7b2f
+Archivo: CV_anterior_2026-12-04_b6812c0.zip
+SHA-256: 0ee09cfac9fe24d35fa2a433189cdd0c2914a3214a6d3b4040f41af8add22078
+
+Incluye los PDF originales en español e inglés, index.html, la variante es/,
+cv-es.html, assets/ y .vscode/ tal como estaban en el commit de origen.
+No incorpora los backups más antiguos dentro del nuevo ZIP para evitar duplicarlos.
+La integridad del ZIP fue verificada antes de guardar esta copia.
+
+Para consultar el CV anterior, extraer el ZIP en una carpeta separada.
+Los PDF nuevos para enviar individualmente están en la carpeta PDFs/ del proyecto.
