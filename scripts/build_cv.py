@@ -1,4 +1,4 @@
-r"""Build the bilingual website and eight single-column application PDFs.
+r"""Build a general public CV, bilingual PDFs and eight specialist application PDFs.
 
 Edit assets/data/cv.json, then run: .venv\Scripts\python scripts/build_cv.py
 The source contains verified CV information only. Unknown metrics and project
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from copy import deepcopy
 from html import escape
 from pathlib import Path
 
@@ -87,16 +88,23 @@ def resume_html(language: str, role: str) -> str:
 def build_html(language: str, path: Path, prefix: str) -> None:
     copy = DATA["languages"][language]
     labels = copy["labels"]
-    role = DATA["defaultRole"]
+    role = DATA["publicRole"]
     profile = copy["profiles"][role]
-    options = "".join(f'<option value="{key}">{escape(copy["profiles"][key]["title"])}</option>' for key in DATA["roleOrder"])
-    # Embedded data also lets the CV switch variants when previewed via file://.
-    embedded = json.dumps(DATA, ensure_ascii=False).replace("<", "\\u003c")
+    # Publish only the general profile. Specialist CVs remain local application files.
+    public_data = {"person": DATA["person"], "publicRole": role, "languages": {}}
+    for key, localized in DATA["languages"].items():
+        public_copy = deepcopy(localized)
+        public_copy["profiles"] = {role: public_copy["profiles"][role]}
+        public_copy["labels"].pop("roleSelector", None)
+        public_data["languages"][key] = public_copy
+    embedded = json.dumps(public_data, ensure_ascii=False).replace("<", "\\u003c")
     language_buttons = "".join(
         f'<button class="language-button" type="button" data-language="{key}" aria-pressed="{str(key == language).lower()}" lang="{key}" aria-label="{label}">{key.upper()}</button>'
         for key, label in [("en", "English"), ("es", "Español")]
     )
-    noscript = "Enable JavaScript to choose a different CV or language." if language == "en" else "Activá JavaScript para elegir otro CV o idioma."
+    other_language = "es" if language == "en" else "en"
+    other_label = "Ver en español" if language == "en" else "View in English"
+    other_path = "es/" if language == "en" else "../"
     markup = f'''<!DOCTYPE html>
 <html lang="{'es-AR' if language == 'es' else 'en'}">
 <head>
@@ -110,17 +118,13 @@ def build_html(language: str, path: Path, prefix: str) -> None:
 <body>
   <a id="skip-link" class="skip-link" href="#cv">{escape(labels['skip'])}</a>
   <nav class="toolbar" aria-label="CV">
-    <div class="role-control">
-      <label id="role-label" class="control-label" for="role-select">{escape(labels['roleSelector'])}</label>
-      <select id="role-select">{options}</select>
-    </div>
     <div class="language-control">
       <span id="language-label" class="control-label">{escape(labels['languageSelector'])}</span>
       <div class="languages" role="group" aria-labelledby="language-label">{language_buttons}</div>
     </div>
     <a id="pdf-download" class="download" data-prefix="{prefix}" href="{prefix}PDFs/{pdf_filename(role, language)}" download="{pdf_filename(role, language)}" title="{escape(labels['pdfNote'])}">{escape(labels['download'])}</a>
   </nav>
-  <noscript><p>{escape(noscript)}</p></noscript>
+  <noscript><p><a href="{other_path}" lang="{other_language}">{other_label}</a></p></noscript>
   <main id="cv" class="resume" tabindex="-1">{resume_html(language, role)}</main>
   <footer id="page-footer" class="page-footer">{escape(labels['footer'])}</footer>
   <script id="cv-data" type="application/json">{embedded}</script>
@@ -241,7 +245,7 @@ def main() -> None:
     stage.mkdir(parents=True, exist_ok=True)
     reports = []
     for language in DATA["languages"]:
-        for role in DATA["roleOrder"]:
+        for role in [DATA["publicRole"], *DATA["roleOrder"]]:
             path = stage / pdf_filename(role, language)
             build_pdf(language, role, path)
             reports.append(verify_pdf(path, language, role))
@@ -251,9 +255,25 @@ def main() -> None:
     for report in reports:
         shutil.copyfile(stage / report["file"], destination / report["file"])
     for language, name in [("en", "pdfCV.pdf"), ("es", "pdfCV-ES.pdf")]:
-        shutil.copyfile(stage / pdf_filename(DATA["defaultRole"], language), destination / name)
+        shutil.copyfile(stage / pdf_filename(DATA["publicRole"], language), destination / name)
     build_html("en", ROOT / "index.html", "")
     build_html("es", ROOT / "es" / "index.html", "../")
+    # GitHub Pages publishes /docs only, with a deliberately limited file list.
+    public = ROOT / "docs"
+    public.mkdir(exist_ok=True)
+    build_html("en", public / "index.html", "")
+    build_html("es", public / "es" / "index.html", "../")
+    for relative in ["assets/css/cv.css", "assets/js/cv.js", "cv-es.html"]:
+        output = public / relative
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / relative, output)
+    (public / "PDFs").mkdir(exist_ok=True)
+    for language in DATA["languages"]:
+        filename = pdf_filename(DATA["publicRole"], language)
+        shutil.copyfile(destination / filename, public / "PDFs" / filename)
+    for name in ["pdfCV.pdf", "pdfCV-ES.pdf"]:
+        shutil.copyfile(destination / name, public / "PDFs" / name)
+    (public / ".nojekyll").write_text("", encoding="utf-8")
     (ROOT / "tmp" / "pdfs" / "verification.json").write_text(json.dumps(reports, indent=2), encoding="utf-8")
     print(json.dumps(reports, indent=2))
 

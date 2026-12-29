@@ -8,6 +8,7 @@
     "linkedin": "https://www.linkedin.com/in/franco-spadoni-00963a220/"
   },
   "defaultRole": "data-analyst",
+  "publicRole": "general",
   "roleOrder": ["data-analyst", "data-engineer", "data-scientist", "mulesoft-developer"],
   "languages": {
     "en": {
@@ -47,7 +48,8 @@
             "extract": "Built modular scrapers and ETL processes to consolidate retailer prices, discounts, categories, sellers and timestamps into comparable historical datasets.",
             "analytics": "Designed Power BI dashboards to explore price evolution, discounts and seller behavior, supporting analysis of purchasing opportunities.",
             "models": "Trained and compared forecasting models on historical price data using Python, Scikit-learn and CatBoost.",
-            "pipeline": "Connected web extraction, data cleaning, historical datasets and automated exports in an end-to-end Python workflow."
+            "pipeline": "Connected web extraction, data cleaning, historical datasets and automated exports in an end-to-end Python workflow.",
+            "overview": "Built a Python workflow for retailer price extraction, ETL, forecasting models and Power BI dashboards to analyze price evolution and purchasing opportunities."
           }
         },
         "pet": {
@@ -78,6 +80,22 @@
       "spokenLanguages": "Spanish: native. English: advanced (C1). Italian: intermediate.",
       "additional": "Italian citizenship and passport.",
       "profiles": {
+        "general": {
+          "title": "Data, AI & Integrations | Python, SQL & MuleSoft",
+          "summary": "Data Science graduate and MuleSoft Certified Developer with a completed Master's in Data Science & AI. Consulting experience at Deloitte since 2022 in enterprise integrations and Python/SQL data processes. Personal projects span data pipelines, business intelligence, forecasting and computer vision, connecting software development with data analysis and business needs.",
+          "skills": [
+            {"label": "Data & analytics", "text": "Python, SQL, Pandas, NumPy, ETL, Power BI, DAX, data modeling"},
+            {"label": "Machine learning", "text": "Scikit-learn, CatBoost, feature engineering, model evaluation, OpenCV, YOLOv8, OCR"},
+            {"label": "MuleSoft & APIs", "text": "Anypoint Platform, DataWeave, MUnit, RAML, API Manager, CloudHub, REST APIs, Salesforce"},
+            {"label": "Storage & delivery", "text": "SQLite, MongoDB, Selenium, Git, Bitbucket, Jira, CI/CD"}
+          ],
+          "experienceOrder": ["integrations", "data", "delivery", "team"],
+          "projects": [
+            {"id": "prices", "bullets": ["overview"]},
+            {"id": "pet", "bullets": ["integrity"]},
+            {"id": "plates", "bullets": ["detection"]}
+          ]
+        },
         "data-analyst": {
           "title": "Data Analyst | SQL, Python & Power BI",
           "summary": "Data Science graduate with a completed Master's in Data Science & AI and consulting experience at Deloitte since 2022. Develops Python and SQL processes for reporting and operational support. Personal projects combine data cleaning, KPI analysis and Power BI dashboards, supported by experience in enterprise integrations and international Agile teams.",
@@ -173,7 +191,8 @@
             "extract": "Desarrollo de scrapers modulares y procesos ETL para consolidar precios, descuentos, categorías, vendedores y fechas en datasets históricos comparables.",
             "analytics": "Diseño de dashboards en Power BI para explorar evolución de precios, descuentos y comportamiento de vendedores, y analizar oportunidades de compra.",
             "models": "Entrenamiento y comparación de modelos de forecasting sobre históricos de precios con Python, Scikit-learn y CatBoost.",
-            "pipeline": "Integración de extracción web, limpieza, datasets históricos y exportaciones automatizadas en un flujo de datos end-to-end con Python."
+            "pipeline": "Integración de extracción web, limpieza, datasets históricos y exportaciones automatizadas en un flujo de datos end-to-end con Python.",
+            "overview": "Extracción y limpieza de precios con Python y ETL, modelos de forecasting y dashboards en Power BI para analizar precios y oportunidades de compra."
           }
         },
         "pet": {
@@ -204,6 +223,22 @@
       "spokenLanguages": "Español: nativo. Inglés: avanzado (C1). Italiano: intermedio.",
       "additional": "Ciudadanía y pasaporte italianos.",
       "profiles": {
+        "general": {
+          "title": "Datos, IA e integraciones | Python, SQL y MuleSoft",
+          "summary": "Licenciado en Ciencia de Datos, con Maestría finalizada en Ciencia de Datos e IA y certificación MuleSoft. Experiencia en Deloitte desde 2022 en integraciones empresariales y procesos con Python y SQL. Proyectos personales de ETL, dashboards, forecasting y visión por computadora, orientados a necesidades de negocio.",
+          "skills": [
+            {"label": "Datos y analítica", "text": "Python, SQL, Pandas, NumPy, ETL, Power BI, DAX, modelado de datos"},
+            {"label": "Machine learning", "text": "Scikit-learn, CatBoost, evaluación de modelos, OpenCV, YOLOv8, OCR"},
+            {"label": "MuleSoft y APIs", "text": "Anypoint Platform, DataWeave, MUnit, RAML, API Manager, CloudHub, APIs REST, Salesforce"},
+            {"label": "Almacenamiento y entrega", "text": "SQLite, MongoDB, Selenium, Git, Bitbucket, Jira, CI/CD"}
+          ],
+          "experienceOrder": ["integrations", "data", "delivery", "team"],
+          "projects": [
+            {"id": "prices", "bullets": ["overview"]},
+            {"id": "pet", "bullets": ["integrity"]},
+            {"id": "plates", "bullets": ["detection"]}
+          ]
+        },
         "data-analyst": {
           "title": "Data Analyst | SQL, Python y Power BI",
           "summary": "Licenciado en Ciencia de Datos con Maestría finalizada en Ciencia de Datos e IA y experiencia en consultoría en Deloitte desde 2022. Desarrollo de procesos con Python y SQL para reporting y soporte operativo. Proyectos personales de limpieza de datos, análisis de KPIs y dashboards en Power BI, con experiencia en integraciones empresariales y equipos ágiles internacionales.",

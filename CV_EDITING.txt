@@ -2,11 +2,13 @@ CV DE FRANCO SPADONI
 
 Uso
 - Abrir index.html o es/index.html.
-- Elegir el puesto y el idioma antes de descargar el PDF.
-- Cada perfil tiene su propio resumen, habilidades y selección de experiencia
-  y proyectos. Los años en Deloitte no se presentan como años de Data Science.
+- La web muestra una única versión general, con selector de idioma EN/ES.
+- Descargar desde la página el PDF general en el idioma elegido.
+- Para postulaciones específicas, usar los ocho PDF por puesto de la carpeta PDFs/.
+- Cada PDF especializado tiene su propio resumen, habilidades y selección de
+  experiencia y proyectos. Los años en Deloitte no se presentan como años de Data Science.
 - PDFs/pdfCV.pdf y PDFs/pdfCV-ES.pdf se conservan como enlaces compatibles;
-  ambos corresponden a la variante Data Analyst.
+  ambos corresponden ahora a la versión general.
 
 Edición
 - La fuente compartida de la web y los PDF es assets/data/cv.json.
@@ -14,7 +16,8 @@ Edición
 - Instalación: python -m venv .venv
 - Dependencias: .venv\Scripts\python -m pip install -r requirements-cv.txt
 - Regeneración: .venv\Scripts\python scripts/build_cv.py
-- El generador valida A4, una página, orden del texto, márgenes, vínculos y
+- El generador produce dos PDF generales y los ocho especializados. Valida A4,
+  una página, orden del texto, márgenes, vínculos y
   contenido completo antes de reemplazar los PDF. Guarda las previsualizaciones
   y el informe de verificación en tmp/pdfs/ para inspección visual.
 
@@ -35,11 +38,14 @@ Cuando exista un enlace confirmado, agregar al proyecto de cada idioma:
 Usar una URL real. Regenerar e inspeccionar los PDF: un enlace adicional puede
 modificar el espacio disponible.
 
-Distribución
-El CV se distribuye como PDF individuales, elegidos por puesto e idioma.
-Las páginas HTML se conservan únicamente para consulta y selección local.
-Mantener GitHub Pages deshabilitado; no desplegar este proyecto como sitio web.
-El repositorio fue pasado a privado por su titular.
+Publicación y distribución
+Repositorio renombrado: chapaman98/CVFrancoSpadoni.github.io.
+GitHub Pages debe publicar únicamente la carpeta /docs de la rama master.
+El generador prepara esa carpeta con HTML, CSS, JavaScript y PDF generales.
+La web no incluye selector de puesto ni versiones especializadas.
+Las versiones específicas de PDFs/ se conservan para enviar a cada postulación.
+No publicar la raíz del repositorio: contiene las fuentes, backups y CV especializados.
+Mantener la visibilidad privada del repositorio salvo autorización del titular.
 
 Backup anterior
 backups/CV_anterior_2026-12-04_b6812c0.zip conserva los PDF y las fuentes

@@ -2,11 +2,8 @@
 
 (() => {
   const data = JSON.parse(document.getElementById("cv-data").textContent);
-  const roleControl = document.getElementById("role-select");
   const download = document.getElementById("pdf-download");
   const prefix = download.dataset.prefix;
-  let activeRole;
-  let activeLanguage;
 
   const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -15,13 +12,11 @@
   const section = (title, content, compact = false) =>
     `<section${compact ? ' class="compact-section"' : ""}><h2>${escape(title)}</h2>${content}</section>`;
 
-  function render(role, language, updateUrl = true) {
+  function render(language, updateUrl = true) {
     const copy = data.languages[language];
     const labels = copy.labels;
-    const profile = copy.profiles[role];
+    const profile = copy.profiles[data.publicRole];
     const person = data.person;
-    activeRole = role;
-    activeLanguage = language;
 
     const header = `<header class="resume-header"><h1>${escape(person.name)}</h1>
       <p class="target-title">${escape(profile.title)}</p>
@@ -50,13 +45,10 @@
     document.documentElement.lang = language === "es" ? "es-AR" : "en";
     document.title = `${person.name} - ${profile.title}`;
     document.querySelector('meta[name="description"]').content = profile.summary;
-    document.getElementById("role-label").textContent = labels.roleSelector;
     document.getElementById("language-label").textContent = labels.languageSelector;
     document.getElementById("skip-link").textContent = labels.skip;
     document.getElementById("page-footer").textContent = labels.footer;
-    roleControl.innerHTML = data.roleOrder.map((key) => `<option value="${key}">${escape(copy.profiles[key].title)}</option>`).join("");
-    roleControl.value = role;
-    const filename = `Franco_Spadoni_${role.replaceAll("-", "_")}_${language.toUpperCase()}.pdf`;
+    const filename = `Franco_Spadoni_general_${language.toUpperCase()}.pdf`;
     download.href = `${prefix}PDFs/${filename}`;
     download.download = filename;
     download.textContent = labels.download;
@@ -66,7 +58,7 @@
     });
     if (updateUrl) {
       const url = new URL(window.location.href);
-      url.searchParams.set("role", role);
+      url.searchParams.delete("role");
       url.searchParams.set("lang", language);
       // Some browsers restrict History and Storage on file:// previews.
       try { window.history.replaceState(null, "", url); } catch { /* Keep the CV usable. */ }
@@ -76,7 +68,6 @@
 
   function readLocation() {
     const params = new URLSearchParams(window.location.search);
-    const requestedRole = params.get("role");
     const requestedLanguage = params.get("lang");
     let savedLanguage;
     try { savedLanguage = localStorage.getItem("cv-language"); } catch { /* Use the page language. */ }
@@ -84,13 +75,11 @@
     const fallbackLanguage = isSpanishPath || document.documentElement.lang.startsWith("es") ? "es" : "en";
     const language = Object.hasOwn(data.languages, requestedLanguage) ? requestedLanguage :
       (isSpanishPath ? "es" : (Object.hasOwn(data.languages, savedLanguage) ? savedLanguage : fallbackLanguage));
-    const role = data.roleOrder.includes(requestedRole) ? requestedRole : data.defaultRole;
-    render(role, language, false);
+    render(language, params.has("role"));
   }
 
-  roleControl.addEventListener("change", () => render(roleControl.value, activeLanguage));
   document.querySelectorAll(".language-button").forEach((button) => {
-    button.addEventListener("click", () => render(activeRole, button.dataset.language));
+    button.addEventListener("click", () => render(button.dataset.language));
   });
   window.addEventListener("popstate", readLocation);
   readLocation();
